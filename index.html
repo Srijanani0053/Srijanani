@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Insight Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics (add your Measurement ID later) -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f5f7fa;
+  color:#333;
+}
+header{
+  background:#0f4c75;
+  color:white;
+  text-align:center;
+  padding:45px 20px;
+}
+section{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:20px;
+  border-radius:10px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+.card button{
+  padding:10px 18px;
+  margin:6px;
+  border:none;
+  border-radius:20px;
+  background:#3282b8;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card button:hover{
+  background:#0f4c75;
+  transform:scale(1.05);
+}
+.message{
+  margin-top:10px;
+  font-weight:bold;
+  color:#0f4c75;
+}
+textarea{
+  width:100%;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+footer{
+  background:#eaeaea;
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Business Insight Hub</h1>
+  <p>Understanding business decisions in a simple way</p>
+</header>
+
+<section>
+
+<div class="card">
+  <h2>📊 What matters most to grow a business?</h2>
+  <button onclick="vote('Growth - Marketing')">Marketing</button>
+  <button onclick="vote('Growth - Quality')">Product Quality</button>
+  <button onclick="vote('Growth - Customer Service')">Customer Service</button>
+  <div class="message" id="msg"></div>
+</div>
+
+<div class="card">
+  <h2>🚀 Would you like to start your own business?</h2>
+  <button onclick="vote('Startup - Yes')">Yes</button>
+  <button onclick="vote('Startup - Maybe')">Maybe</button>
+  <button onclick="vote('Startup - No')">No</button>
+</div>
+
+<div class="card">
+  <h2>💰 Biggest challenge in business?</h2>
+  <button onclick="vote('Challenge - Finance')">Finance</button>
+  <button onclick="vote('Challenge - Competition')">Competition</button>
+  <button onclick="vote('Challenge - Management')">Management</button>
+</div>
+
+<div class="card">
+  <h2>📌 Business Tip</h2>
+  <p>
+    Successful businesses focus on solving real problems,  
+    not just making profits.
+  </p>
+</div>
+
+<div class="card">
+  <h2>📝 Share your business thought</h2>
+  <textarea placeholder="What do you think makes a business successful?"></textarea><br><br>
+  <button onclick="alert('Thank you for your insight!')">Submit</button>
+</div>
+
+</section>
+
+<footer>
+  © 2026 Business Insight Hub | Built for learning
+</footer>
+
+<script>
+function vote(choice){
+  document.getElementById("msg").innerText =
+    "Thank you! Your opinion has been noted.";
+
+  // Google Analytics event tracking
+  if(typeof gtag === "function"){
+    gtag('event','business_poll',{
+      event_category:'Business',
+      event_label:choice
+    });
+  }
+}
+</script>
+
+</body>
+</html>
